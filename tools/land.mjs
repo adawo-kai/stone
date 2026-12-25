@@ -1,0 +1,4 @@
+// Контуры суши Natural Earth (общественное достояние) → короткая строка для src/land.js
+import { readFileSync, writeFileSync } from 'node:fs'; import { feature } from 'topojson-client';
+const t = JSON.parse(readFileSync(new URL('../node_modules/world-atlas/land-110m.json', import.meta.url))), f = feature(t, t.objects.land), polys = (f.features || [f]).flatMap((x) => x.geometry.type === 'Polygon' ? [x.geometry.coordinates] : x.geometry.coordinates);
+const rings = polys.flat().map((r) => r.map(([a, b]) => `${Math.round(a * 5).toString(36)},${Math.round(b * 5).toString(36)}`).filter((v, i, a) => v !== a[i - 1]).join(' ')); writeFileSync(new URL('../src/land.js', import.meta.url), `// Суша: Natural Earth 1:110m, общественное достояние. Градусы ×5 в тридцатишестеричной записи\nexport const LAND = ${JSON.stringify(rings.join('|'))};\n`); console.log(rings.length, rings.join('|').length);

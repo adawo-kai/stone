@@ -13,6 +13,11 @@ export const sound = {
   word(k) { if (!start() || !on) return; const f = [392, 440, 587, 523][k] || 392; tone(f, f, .06, .02, 2.2); tone(f * 2.01, f * 2, .02, .02, 1.6); },
   mend() { if (!start() || !on) return; [392, 494, 587, 784, 988].forEach((f, i) => tone(f, f, .05, .01, 1.8, C.currentTime + i * .06)); hiss('lowpass', 300, .7, .3, .003, .2); },
   land() { if (!start() || !on) return; tone(110, 42, .7, .003, .28); hiss('lowpass', 380, .7, .4, .002, .16); },
+  beat(v) { if (!C || !on || v < .05) return; const t = C.currentTime; tone(62, 38, .55 * v, .01, .16, t); tone(54, 34, .4 * v, .01, .2, t + .27); },
+  // шум моря в ракушке: громче, когда мы внутри
+  sea(v) { if (!C) return; if (!this.s) { if (v < .02) return; const s = C.createBufferSource(), b = C.createBiquadFilter(), g = C.createGain(), l = C.createOscillator(), lg = C.createGain(); s.buffer = noise(); s.loop = true; b.type = 'bandpass'; b.frequency.value = 520; b.Q.value = .6; l.frequency.value = .13; lg.gain.value = 260; l.connect(lg).connect(b.frequency); g.gain.value = 0; s.connect(b).connect(g); g.connect(out); g.connect(wet); s.start(); l.start(); this.s = g; } this.s.gain.setTargetAtTime(v * .16, C.currentTime, .3); },
+  pop() { if (!C || !on) return; tone(420, 90, .4, .004, .22); hiss('lowpass', 700, 1, .3, .01, .5); },
+  chime() { if (!C || !on) return; [1568, 2349, 3136].forEach((f, i) => tone(f, f, .035, .004, 2.6, C.currentTime + i * .05)); },
   // ровный гул космоса, громкость ведёт уровень жидкости
   space(v, seed) { if (!C) return; if (!pad) { if (v < .02) return; pad = C.createGain(); pad.gain.value = 0; const lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 620; pad.connect(lp); lp.connect(out); lp.connect(wet); pad.os = [98, 98.4, 146.8, 196.3, 246.9].map((f, i) => { const o = C.createOscillator(), g = C.createGain(); o.type = i < 2 ? 'sawtooth' : 'sine'; g.gain.value = i < 2 ? .05 : .09; o.frequency.value = f; o.connect(g).connect(pad); o.start(); return [o, f]; }); } if (pad.s !== seed) { pad.s = seed; const k = [1, 1.122, .891, 1.189][seed % 4]; for (const [o, f] of pad.os) o.frequency.setTargetAtTime(f * k, C.currentTime, .4); } pad.gain.setTargetAtTime(v * .55, C.currentTime, .25); },
   sleep(h) { if (C) h ? C.suspend() : C.resume(); },
