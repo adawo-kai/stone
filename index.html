@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Көк таш: разбей камень старше Земли</title>
+<meta name="description" content="Серый камень. Три удара. Внутри жидкий космос, из которого собрано всё, включая тебя.">
+<meta name="theme-color" content="#d3d0c9">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23555049' d='M5 13 12 4l11 2 6 10-5 11-13 2-8-8z'/><path fill='none' stroke='%23ff8a3c' stroke-width='2.6' d='m13 4 3 9-5 6 4 10m1-16 12 3'/></svg>">
+<link rel="stylesheet" href="/src/style.css">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="./">Көк таш</a>
+<nav><button id="sound" type="button">Выключить звук</button><a id="lang" href="./en/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main>
+<div id="stage">
+<h1 class="title" id="t1" aria-label="СТАРШЕ ЗЕМЛИ"><span aria-hidden="true">СТАРШЕ</span><span aria-hidden="true">ЗЕМЛИ</span></h1>
+<p class="title" id="t2" aria-label="ТЫ ТОЖЕ" hidden><span aria-hidden="true">ТЫ</span><span aria-hidden="true">ТОЖЕ</span></p>
+<canvas id="c"></canvas>
+<button id="hit" type="button" aria-label="Камень. Нажмите Enter, чтобы ударить"></button>
+<p id="hint" role="status">Ударь по камню</p>
+<div id="end" inert>
+<p><b id="no">Камень №000 000.</b> Такого космоса больше ни у кого нет: он сложился из твоих трёх ударов.</p>
+<div><button id="send" type="button" class="main">Отправить камень</button><button id="save" type="button">Сохранить открытку</button><button id="again" type="button">Разбить другой</button></div>
+</div>
+</div>
+<section><h2>ЖЕЛЕЗО В ТВОЕЙ КРОВИ</h2><p>Сварено внутри звёзд и разбросано их взрывами.</p></section>
+<section><h2>КАЛЬЦИЙ В ТВОИХ КОСТЯХ</h2><p>Разлетелся по космосу, когда звёзды взрывались.</p></section>
+<section><h2>ЗОЛОТО В КОЛЬЦЕ</h2><p>Скорее всего, родилось, когда столкнулись нейтронные звёзды.</p></section>
+<section><h2>ВСЁ ЭТО СТАРШЕ ЗЕМЛИ</h2><p>Земле 4,5 миллиарда лет. Твои атомы собрались раньше.</p></section>
+<div id="tail"></div>
+</main>
+<noscript><p class="plain">Этому камню нужен браузер поновее: в вашем нет WebGL 2.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,11 @@
+// Кадры по списку: node tools/shot.mjs ПАПКА ШИРИНАxВЫСОТА кадр кадр… ; кадр = число ударов (h0,h1,h2), b0.4 = секунда после раскола, s2.1 = место прокрутки
+import { chromium } from 'playwright-core'; import { mkdirSync } from 'node:fs';
+const [dir, size, ...list] = process.argv.slice(2), [width, height] = size.split('x').map(Number), touch = width < 700; mkdirSync(dir, { recursive: true });
+const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] }), c = await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: touch ? 2 : 1, reducedMotion: process.env.CALM ? 'reduce' : 'no-preference' }), p = await c.newPage(); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(m.text().slice(0, 900))); p.on('pageerror', (e) => console.log('ОШИБКА', e.message));
+await p.addInitScript(() => { window.__manual = true; Math.random = (() => { let s = 12345; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(); }); await p.goto((process.env.URL || 'http://localhost:5186/') + (process.env.HASH || '')); await p.waitForFunction(() => window.kokTash, null, { timeout: 20000 });
+await p.evaluate(() => kokTash.step(.016, 90)); const run = (f, a) => p.evaluate(f, a);
+for (const f of list) { const k = f[0], v = Number(f.slice(1));
+  if (k === 'h') await run((n) => { while (kokTash.st.hits < n) { kokTash.step(.05, 12); kokTash.strike(); } kokTash.step(.016, 30); }, v);
+  else { await run((bn) => { if (!kokTash.st.broken) { while (kokTash.st.hits < 3) { kokTash.step(.05, 12); kokTash.strike(); } kokTash.step(.016, 24); kokTash.crack(); } void bn; }, v); if (k === 'b') await run((t) => { while (kokTash.st.tb < t) kokTash.step(.016); }, v); if (k === 's') { await run((y) => { scrollTo(0, y * document.getElementById('stage').clientHeight); kokTash.step(.05, 30); kokTash.step(.016, 20); }, v); } }
+  await run(() => new Promise((r) => { const gl = document.getElementById('c'); void gl; kokTash.step(.016); requestAnimationFrame(r); })); await p.waitForTimeout(350); await run(() => kokTash.step(.0001)); await p.screenshot({ path: `${dir}/${f}.png` }); }
+await b.close();

@@ -1,0 +1,5 @@
+// Один космос на разных камнях: node tools/neb.mjs прокрутка сид сид…
+import { chromium } from 'playwright-core'; import { mkdirSync, writeFileSync } from 'node:fs';
+const [s, ...seeds] = process.argv.slice(2); mkdirSync('.shots/n', { recursive: true }); const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.on('console', (m) => m.type() === 'error' && console.log(m.text().slice(0, 900)));
+await p.addInitScript(() => { window.__manual = true; }); await p.goto('http://localhost:5186/'); await p.waitForFunction(() => window.kokTash); await p.evaluate((y) => { const k = kokTash; k.step(.016, 90); k.strike(); k.crack(); k.step(.05, 90); scrollTo(0, y * innerHeight); k.step(.05, 60); }, Number(s));
+for (const n of seeds) { const d = await p.evaluate((n) => { kokTash.sc.palette(n); kokTash.step(.001); return document.getElementById('c').toDataURL('image/jpeg', .9); }, Number(n)); writeFileSync(`.shots/n/${n}.jpg`, Buffer.from(d.split(',')[1], 'base64')); } await b.close();
