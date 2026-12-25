@@ -1,5 +1,5 @@
 // Весь звук собран на месте: удар, треск, плеск и тихий космос. Файлов нет
-let C, out, pad, wet, nb; let on = localStorage.getItem('kok-sound') !== 'off';
+let C, out, pad, wet, nb; let on = localStorage.getItem('stone-sound') !== 'off';
 const noise = () => { if (nb) return nb; nb = C.createBuffer(1, C.sampleRate * 2, C.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return nb; };
 const start = () => { if (C) { if (C.state === 'suspended') C.resume(); return true; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; C = new A(); out = C.createGain(); out.gain.value = on ? .8 : 0; const k = C.createDynamicsCompressor(); out.connect(k).connect(C.destination); const len = C.sampleRate * 2.6, ir = C.createBuffer(2, len, C.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3; } const cv = C.createConvolver(); cv.buffer = ir; wet = C.createGain(); wet.gain.value = .35; wet.connect(cv).connect(out); return true; };
 const env = (peak, a, d, t = C.currentTime) => { const g = C.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); g.connect(out); g.connect(wet); return g; };
@@ -7,7 +7,7 @@ const hiss = (type, f, q, peak, a, d, t = C.currentTime) => { const s = C.create
 const tone = (f0, f1, peak, a, d, t = C.currentTime, type = 'sine') => { const o = C.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + a + d); o.connect(env(peak, a, d, t)); o.start(t); o.stop(t + a + d + .05); };
 export const sound = {
   get on() { return on; },
-  toggle() { on = !on; localStorage.setItem('kok-sound', on ? 'on' : 'off'); if (start()) out.gain.setTargetAtTime(on ? .8 : 0, C.currentTime, .05); return on; },
+  toggle() { on = !on; localStorage.setItem('stone-sound', on ? 'on' : 'off'); if (start()) out.gain.setTargetAtTime(on ? .8 : 0, C.currentTime, .05); return on; },
   hit(n) { if (!start() || !on) return; const t = C.currentTime; tone(210 - n * 25, 62, .7, .002, .16); tone(1320 + n * 140, 900, .12, .001, .06, t, 'triangle'); hiss('bandpass', 2300, .8, .5, .001, .05); hiss('lowpass', 480, .7, .5, .002, .14); for (let i = 0; i < 5 + n * 5; i++) hiss('bandpass', 1800 + Math.random() * 4200, 6, .1 + Math.random() * .16, .001, .02, t + .03 + Math.random() * (.16 + .12 * n)); },
   crack() { if (!start() || !on) return; const t = C.currentTime; tone(120, 34, .9, .004, .7); hiss('lowpass', 900, .5, .8, .003, .4); for (let i = 0; i < 26; i++) hiss('bandpass', 900 + Math.random() * 5000, 5, .08 + Math.random() * .2, .001, .03, t + Math.random() ** 2 * .7); hiss('bandpass', 700, 1.2, .22, .5, 2.8, t + .1).frequency.linearRampToValueAtTime(320, t + 3); [523, 784, 1175].forEach((f, i) => tone(f, f, .035, .2, 2.4, t + .15 + i * .09)); },
   word(k) { if (!start() || !on) return; const f = [392, 440, 587, 523][k] || 392; tone(f, f, .06, .02, 2.2); tone(f * 2.01, f * 2, .02, .02, 1.6); },

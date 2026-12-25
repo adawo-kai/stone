@@ -1,6 +1,6 @@
 // Все надписи. lines — как на широком экране, tall — как на телефоне
 export const words = {
-  ru: { name: 'Көк таш', t1: ['СТАРШЕ', 'ЗЕМЛИ'], t2: ['ТЫ', 'ТОЖЕ'], alt: 'EN', altName: 'English', hit: 'Ударь по камню', hits: ['Ударь по камню', 'Ещё раз', 'И последний'], down: 'Листай вниз', soundOn: 'Включить звук', soundOff: 'Выключить звук', stone: 'Камень. Нажмите Enter, чтобы ударить',
+  ru: { name: 'Stone', t1: ['СТАРШЕ', 'ЗЕМЛИ'], t2: ['ТЫ', 'ТОЖЕ'], alt: 'EN', altName: 'English', hit: 'Ударь по камню', hits: ['Ударь по камню', 'Ещё раз', 'И последний'], down: 'Листай вниз', soundOn: 'Включить звук', soundOff: 'Выключить звук', stone: 'Камень. Нажмите Enter, чтобы ударить',
     steps: ['Лопни каплю', 'Загляни внутрь', 'Пролети сквозь кольцо', 'Лети домой'],
     phrases: [
       { lines: ["ЖЕЛЕЗО","РОЖДЕНО В ЗВЕЗДЕ"], tall: ["ЖЕЛЕЗО","РОЖДЕНО","В ЗВЕЗДЕ"], note: "Большие звёзды варят его перед самым взрывом." },
@@ -12,7 +12,7 @@ export const words = {
       { lines: ["ВСЁ ЭТО","СТАРШЕ ЗЕМЛИ"], tall: ["ВСЁ ЭТО","СТАРШЕ","ЗЕМЛИ"], note: "Земле 4,5 миллиарда лет. Твои атомы появились раньше." },
     ],
     no: 'Камень №', mine: 'Такого космоса больше ни у кого нет: он сложился из твоих трёх ударов.', got: 'Этот камень тебе прислали. Разбей его.', send: 'Отправить камень', save: 'Сохранить открытку', again: 'Разбить другой', copied: 'Ссылка скопирована', shareText: 'Лови небесный камень. Разбей его: внутри мой космос.', noGl: 'Этому камню нужен браузер поновее: в вашем нет WebGL 2.', card: 'Внутри этого камня' },
-  en: { name: 'Kok Tash', t1: ['OLDER', 'THAN EARTH'], t2: ['SO', 'ARE YOU'], alt: 'RU', altName: 'Русский', hit: 'Hit the stone', hits: ['Hit the stone', 'Again', 'One more'], down: 'Scroll down', soundOn: 'Turn sound on', soundOff: 'Turn sound off', stone: 'The stone. Press Enter to hit it',
+  en: { name: 'Stone', t1: ['OLDER', 'THAN EARTH'], t2: ['SO', 'ARE YOU'], alt: 'RU', altName: 'Русский', hit: 'Hit the stone', hits: ['Hit the stone', 'Again', 'One more'], down: 'Scroll down', soundOn: 'Turn sound on', soundOff: 'Turn sound off', stone: 'The stone. Press Enter to hit it',
     steps: ['Pop the drop', 'Look inside', 'Fly through the ring', 'Fly home'],
     phrases: [
       { lines: ["IRON","IS BORN IN STARS"], tall: ["IRON","IS BORN","IN STARS"], note: "Big stars forge it just before they explode." },

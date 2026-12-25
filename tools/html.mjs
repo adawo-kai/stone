@@ -1,6 +1,7 @@
 // Обе страницы из одного шаблона и одних текстов: node tools/html.mjs
 import { writeFileSync } from 'node:fs'; import { words } from '../src/words.js';
-const meta = { ru: ['Көк таш: разбей камень старше Земли', 'Серый камень. Три удара. Внутри жидкий космос, из которого собрано всё, включая тебя.'], en: ['Kok Tash: break a stone older than Earth', 'A grey stone. Three hits. Inside is the liquid cosmos that everything is made of, you included.'] };
+const meta = { ru: ['Stone. Разбей камень старше Земли', 'Три удара, и внутри жидкий космос. Он ведёт через каплю крови, ракушку и кольцо к Земле, и всё это правда про тебя.'], en: ['Stone. Break a stone older than Earth', 'Three hits, and a liquid cosmos pours out. It leads through a drop of blood, a shell and a ring to Earth, and all of it is true about you.'] };
+const site = 'https://stone-cosmos.vercel.app/';
 const page = (l) => { const t = words[l], p = l === 'ru' ? './' : '../'; return `<!doctype html>
 <html lang="${l}">
 <head>
@@ -9,6 +10,17 @@ const page = (l) => { const t = words[l], p = l === 'ru' ? './' : '../'; return 
 <title>${meta[l][0]}</title>
 <meta name="description" content="${meta[l][1]}">
 <meta name="theme-color" content="#d3d0c9">
+<link rel="canonical" href="${site}${l === 'ru' ? '' : 'en/'}">
+<link rel="alternate" hreflang="ru" href="${site}">
+<link rel="alternate" hreflang="en" href="${site}en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${meta[l][0]}">
+<meta property="og:description" content="${meta[l][1]}">
+<meta property="og:url" content="${site}${l === 'ru' ? '' : 'en/'}">
+<meta property="og:image" content="${site}og-${l}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23555049' d='M5 13 12 4l11 2 6 10-5 11-13 2-8-8z'/><path fill='none' stroke='%23ff8a3c' stroke-width='2.6' d='m13 4 3 9-5 6 4 10m1-16 12 3'/></svg>">
 <link rel="stylesheet" href="/src/style.css">
 <script type="module" src="/src/main.js"></script>
